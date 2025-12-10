@@ -7,7 +7,7 @@
     "symbiotic-mcp-server": "./build/index.js"
   },
   "scripts": {
-    "build": "tsc && chmod 755 build/index.js",
+    "build": "tsc",
     "start:http": "node build/index.js --port=9593",
     "dev:http": "tsc && node build/index.js --port=9593"
   },
