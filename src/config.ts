@@ -10,7 +10,6 @@ const ConfigSchema = z.object({
     cliPath: z.string().min(1).default("symbiotic-cli"),
     targetApi: z.string().url().default("https://api.symbioticsec.ai"),
     apiToken: z.string().min(1).optional(),
-    isOnline: z.boolean().default(true),
     processTimeout: z.number().int().min(1000).default(300000), // 5 minutes
   }),
   paths: z.object({
@@ -54,7 +53,6 @@ class ConfigManager {
         cliPath: process.env.SYMBIOTIC_CLI_PATH?.trim() || "symbiotic-cli",
         targetApi: process.env.SYMBIOTIC_TARGET_API?.trim() || "https://api.symbioticsec.ai",
         apiToken: process.env.SYMBIOTIC_API_TOKEN?.trim(),
-        isOnline: process.env.SYMBIOTIC_IS_ONLINE !== "false",
         processTimeout: process.env.SYMBIOTIC_PROCESS_TIMEOUT 
           ? parseInt(process.env.SYMBIOTIC_PROCESS_TIMEOUT, 10) 
           : 300000,
@@ -119,7 +117,7 @@ class ConfigManager {
   }
 
   public requiresApiToken(): boolean {
-    return this.symbiotic.isOnline && !this.symbiotic.apiToken;
+    return !this.symbiotic.apiToken;
   }
 
   public validateEnvironment(): void {
@@ -135,7 +133,6 @@ class ConfigManager {
   }
 
   public setEnvironmentVariables(): void {
-    process.env.SYMBIOTIC_IS_ONLINE = this.symbiotic.isOnline.toString();
     process.env.SYMBIOTIC_TARGET_API = this.symbiotic.targetApi;
     
     if (this.symbiotic.apiToken) {
