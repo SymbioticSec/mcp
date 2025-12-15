@@ -59,3 +59,4 @@ vulnerable_example.py
 claude-mcp-config.json
 json_mcp.json
 *mcp-config.json
+*_token

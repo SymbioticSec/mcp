@@ -1,6 +1,6 @@
 {
-  "name": "symbiotic-mcp-server",
-  "version": "1.0.0",
+  "name": "@symbioticsec/symbiotic-mcp-server",
+  "version": "1.0.1",
   "main": "index.js",
   "type": "module",
   "bin": {
@@ -30,13 +30,18 @@
   "license": "ISC",
   "description": "Symbiotic CLI MCP Server for security scanning and analysis",
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.8.0",
-    "dotenv": "^17.2.1",
-    "mcp": "^1.4.2",
-    "zod": "^3.24.2"
+    "@modelcontextprotocol/sdk": "1.24.3",
+    "dotenv": "17.2.1",
+    "mcp": "1.4.2",
+    "zod": "3.24.2"
   },
   "devDependencies": {
-    "@types/node": "^22.13.14",
-    "typescript": "^5.8.2"
-  }
+    "@types/node": "22.13.14",
+    "typescript": "5.8.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SymbioticSec/mcp"
+  },
+  "mcpName": "io.github.SymbioticSec/mcp"
 }
